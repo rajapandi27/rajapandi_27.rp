@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.title }} - {{ profile.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header project-header">
+        <div class="container">
+            <div class="brand">
+                <h1><a href="{% url 'index' %}">RajapandianDesign</a></h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="{% url 'index' %}#home" class="nav-link">HOME</a></li>
+                <li><a href="{% url 'index' %}#about" class="nav-link">ABOUT ME</a></li>
+                <li><a href="{% url 'index' %}#work" class="nav-link active">MY WORK</a></li>
+                <li><a href="{% url 'index' %}#contact" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Title -->
+    <section class="project-title-section">
+        <div class="container">
+            <h1 class="project-main-title">{{ project.title }}</h1>
+        </div>
+    </section>
+
+    <!-- Objective Section -->
+    <section class="objective-section">
+        <div class="container">
+            <div class="objective-content">
+                <div class="objective-left">
+                    <h2>Objective</h2>
+                    <div class="objective-text">
+                        {{ project.objective|linebreaks }}
+                    </div>
+                </div>
+                <div class="objective-right">
+                    {% if profile.profile_image %}
+                    <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="objective-avatar">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots-section">
+        <div class="container">
+            <h2>Screenshots</h2>
+            <div class="screenshots-grid">
+                {% for screenshot in project.get_screenshots %}
+                <div class="screenshot-item">
+                    <img src="{{ screenshot.url }}" alt="{{ project.title }} Screenshot {{ forloop.counter }}">
+                </div>
+                {% empty %}
+                <p>No screenshots available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Used Section -->
+    <section class="tools-section">
+        <div class="container">
+            <h2>Tools Used</h2>
+            <div class="tools-grid">
+                {% for tool in project.tools_used.all %}
+                <div class="tool-item">
+                    {% if tool.icon %}
+                    <img src="{{ tool.icon.url }}" alt="{{ tool.name }}">
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p>No tools specified.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Showcased Section -->
+    {% if project.showcases.all %}
+    <section class="showcase-section">
+        <div class="container">
+            <h2>Project Showcased in</h2>
+            <div class="showcase-list">
+                {% for showcase in project.showcases.all %}
+                <a href="{{ showcase.url }}" target="_blank" class="showcase-item">
+                    {% if showcase.icon %}
+                    <div class="showcase-icon">
+                        <img src="{{ showcase.icon.url }}" alt="{{ showcase.platform_name }}">
+                    </div>
+                    {% endif %}
+                    <span class="showcase-name">{{ showcase.platform_name }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-left">
+                    <div class="contact-avatar">
+                        {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+                        {% endif %}
+                    </div>
+                    <h3>{{ profile.name }}</h3>
+                    <p class="contact-role">{{ profile.title }}</p>
+                    <p class="contact-email">Email address - {{ profile.email }}</p>
+                </div>
+                
+                <div class="contact-right">
+                    <div class="contact-form-wrapper">
+                        <h3 class="form-title">Let's start the conversation</h3>
+                        <form id="contactForm" method="POST" action="{% url 'contact_submit' %}" class="contact-form">
+                            {% csrf_token %}
+                            <input type="text" name="name" placeholder="Name" required>
+                            <input type="email" name="email" placeholder="Email address" required>
+                            <textarea name="message" placeholder="Message" rows="5" required></textarea>
+                            <button type="submit" class="btn-submit">Message</button>
+                        </form>
+                        <div id="formMessage" class="form-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="{% url 'index' %}#home">HOME</a>
+                    {% if profile.behance_url %}
+                    <a href="{{ profile.behance_url }}" target="_blank">Behance</a>
+                    {% endif %}
+                </div>
+                <div class="footer-column">
+                    <a href="{% url 'index' %}#about">ABOUT ME</a>
+                    {% if profile.linkedin_url %}
+                    <a href="{{ profile.linkedin_url }}" target="_blank">LinkedIn</a>
+                    {% endif %}
+                </div>
+                <div class="footer-column">
+                    <a href="{% url 'index' %}#work">MY WORK</a>
+                    {% if profile.dribbble_url %}
+                    <a href="{{ profile.dribbble_url }}" target="_blank">Dribbble</a>
+                    {% endif %}
+                </div>
+                <div class="footer-column">
+                    <a href="{% url 'index' %}#contact">CONTACT</a>
+                    <a href="mailto:{{ profile.email }}">Mail</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>2025 | Designed & Developed by {{ profile.name }}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

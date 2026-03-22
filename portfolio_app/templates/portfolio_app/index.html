@@ -1,0 +1,226 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.name }} - {{ profile.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <h1>RajapandianDesign</h1>
+                </div>
+                
+                <div class="hero-section">
+                    <div class="hero-left">
+                        {% if profile.is_available %}
+                        <div class="availability">
+                            <span class="status-dot"></span>
+                            <span>Available for Hire</span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="hero-text">
+                            <p>Hi, I'm {{ profile.name }} <span class="highlight">{{ profile.title }}</span> specializing in creating meaningful and impactful experiences for digital products.</p>
+                        </div>
+                        
+                        <a href="#about" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 2V14M8 14L3 9M8 14L13 9" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Know more about me
+                        </a>
+                    </div>
+                    
+                    <div class="hero-right">
+                        {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="hero-image">
+                        {% else %}
+                        <div class="hero-image-placeholder"></div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">HOME</a></li>
+                <li><a href="#about" class="nav-link">ABOUT ME</a></li>
+                <li><a href="#work" class="nav-link">MY WORK</a></li>
+                <li><a href="#contact" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Social Profiles -->
+    <section class="social-profiles">
+        <div class="container">
+            <h2 class="section-title">View My Profiles On :</h2>
+            <div class="social-buttons">
+                {% if profile.behance_url %}
+                <a href="{{ profile.behance_url }}" target="_blank" class="social-btn behance">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                    </svg>
+                    Behance
+                </a>
+                {% endif %}
+                
+                {% if profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank" class="social-btn linkedin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    Linked In
+                </a>
+                {% endif %}
+                
+                {% if profile.dribbble_url %}
+                <a href="{{ profile.dribbble_url }}" target="_blank" class="social-btn dribbble">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.628 0-12 5.373-12 12s5.372 12 12 12 12-5.373 12-12-5.372-12-12-12zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073-.244-.563-.497-1.125-.767-1.68 2.31-1 4.165-2.358 5.548-4.082 1.35 1.594 2.197 3.619 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68-1.016-1.861-2.178-3.676-3.488-5.438.779-.197 1.591-.314 2.431-.314 2.275 0 4.368.779 6.043 2.072zm-10.516-.993c1.331 1.742 2.511 3.538 3.537 5.381-2.43.715-5.331 1.082-8.684 1.105.692-2.835 2.601-5.193 5.147-6.486zm-5.522 8.834h.062c3.945-.051 7.191-.696 9.741-1.935.239.477.464.965.684 1.462-3.321 1.291-6.108 3.547-8.358 6.764-1.904-1.776-3.129-4.299-3.129-7.085 0-.21.013-.419.038-.626 0 .006.001.013.001.019zm1.515 8.844c1.965-2.876 4.426-4.884 7.389-6.027.895 2.42 1.609 4.925 2.135 7.514-1.012.271-2.073.422-3.17.422-2.388 0-4.589-.846-6.354-2.242zm8.792 1.906c-.577-2.476-1.313-4.875-2.212-7.185 1.84-.346 3.88-.348 6.113-.01.574 2.748.841 5.545.672 8.392-1.623.735-3.438 1.147-5.353 1.147-.412 0-.817-.021-1.22-.064z"/>
+                    </svg>
+                    Dribbble
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-icon">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <rect width="60" height="60" rx="8" fill="#333"/>
+                        <text x="30" y="40" text-anchor="middle" fill="white" font-size="24">👨‍💻</text>
+                    </svg>
+                </div>
+                <div class="about-text">
+                    <p>{{ profile.about_text }}</p>
+                </div>
+                <div class="about-image">
+                    {% if profile.profile_image %}
+                    <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Knowledgeable in</h2>
+            <div class="skills-grid">
+                {% for skill in skills %}
+                <div class="skill-item">
+                    {% if skill.icon %}
+                    <img src="{{ skill.icon.url }}" alt="{{ skill.name }}">
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- My Works Section -->
+    <section id="work" class="works-section">
+        <div class="container">
+            <h2 class="section-title">My Works</h2>
+            <div class="works-grid">
+                {% for project in projects %}
+                <a href="{% url 'project_detail' project.slug %}" class="work-card">
+                    <div class="work-image">
+                        {% if project.thumbnail %}
+                        <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+                        {% endif %}
+                    </div>
+                    <h3 class="work-title">{{ project.title }}</h3>
+                </a>
+                {% empty %}
+                <p class="no-projects">No projects available yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-left">
+                    <div class="contact-avatar">
+                        {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}">
+                        {% endif %}
+                    </div>
+                    <h3>{{ profile.name }}</h3>
+                    <p class="contact-role">{{ profile.title }}</p>
+                    <p class="contact-email">Email address - {{ profile.email }}</p>
+                </div>
+                
+                <div class="contact-right">
+                    <div class="contact-form-wrapper">
+                        <h3 class="form-title">Let's start the conversation</h3>
+                        <form id="contactForm" method="POST" action="{% url 'contact_submit' %}" class="contact-form">
+                            {% csrf_token %}
+                            <input type="text" name="name" placeholder="Name" required>
+                            <input type="email" name="email" placeholder="Email address" required>
+                            <textarea name="message" placeholder="Message" rows="5" required></textarea>
+                            <button type="submit" class="btn-submit">Message</button>
+                        </form>
+                        <div id="formMessage" class="form-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <div class="footer-column">
+                    <a href="#home">HOME</a>
+                    {% if profile.behance_url %}
+                    <a href="{{ profile.behance_url }}" target="_blank">Behance</a>
+                    {% endif %}
+                </div>
+                <div class="footer-column">
+                    <a href="#about">ABOUT ME</a>
+                    {% if profile.linkedin_url %}
+                    <a href="{{ profile.linkedin_url }}" target="_blank">LinkedIn</a>
+                    {% endif %}
+                </div>
+                <div class="footer-column">
+                    <a href="#work">MY WORK</a>
+                    {% if profile.dribbble_url %}
+                    <a href="{{ profile.dribbble_url }}" target="_blank">Dribbble</a>
+                    {% endif %}
+                </div>
+                <div class="footer-column">
+                    <a href="#contact">CONTACT</a>
+                    <a href="mailto:{{ profile.email }}">Mail</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>{{ current_year|default:"2025" }} | Designed & Developed by {{ profile.name }}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

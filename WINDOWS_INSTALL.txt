@@ -1,0 +1,7 @@
+# WINDOWS QUICK INSTALL - Copy and paste this entire line:
+
+pip install Django Pillow gunicorn whitenoise dj-database-url && python manage.py migrate && python manage.py createsuperuser && python manage.py runserver
+
+# This installs everything EXCEPT psycopg2-binary (which causes build errors on Windows)
+# Your local development will use SQLite instead
+# When you deploy to Render, PostgreSQL will be used automatically

@@ -1,0 +1,8 @@
+# MINIMAL REQUIREMENTS FOR LOCAL DEVELOPMENT ONLY
+# Use this if you only want to develop locally without production packages
+
+Django>=5.1.0
+Pillow>=10.2.0
+
+# NOTE: For production deployment to Render, use requirements.txt instead
+# which includes: gunicorn, psycopg2-binary, whitenoise, dj-database-url
